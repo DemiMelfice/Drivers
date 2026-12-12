@@ -112,9 +112,11 @@ build and the release notes.
 | `tu/0001` (flushes before a render pass chain split across command buffers, UE5 indirect draws) | ✓ | ✓ |
 | `scripts/tu_serialized_retained_nir.py` + `tu/0002` (retained link-time optimization NIR kept serialized, CS2 pipeline pre-warm) | ✓ | ✓ |
 | `tu/0003` (oversized command stream BOs released on reset) | ✓ | ✓ |
+| `tu/0004` (pipeline layout sets mapped to hardware slots, empty sets take none) | ✓ | ✓ |
 | `linux/0007` (optional producer acquire fence for nested Wayland) | | ✓ |
 | `scripts/apply_a850_draw_params.py` (A850 base vertex, base instance and draw index from VS input registers, register 0xa00a, multi-draw opcodes 0x9 / 0xa) | ✓ | ✓ |
 | `tu/0005` (A8XX A2B10G10R10 alpha precision under KGSL) | ✓ | ✓ |
+| `tu/0006` (device-local-only memory type for native Vulkan, off for translation layers) | ✓ | ✓ |
 | `scripts/apply_a830_indexed_draw_split.py` (A830 / A831 Cyberpunk 2077 hang: long indexed draws split into chunks; skips itself once Mesa carries the fix) | ✓ | ✓ |
 
 A script whose anchor no longer matches Mesa main exits non-zero and a `.patch` that no longer applies fails

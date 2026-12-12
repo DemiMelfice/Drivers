@@ -237,6 +237,14 @@
     "summary": "Release a command stream's kept BO on reset when it is far larger than what was recorded, so command buffers an app recycles stop growing toward the largest stream they ever held (Counter-Strike 2 gained about 150 MiB a minute)"
   },
   {
+    "file": "tu/0004-tu-map-pipeline-layout-sets-to-hardware-slots.patch",
+    "targets": [
+      "android",
+      "linux"
+    ],
+    "summary": "Map pipeline layout sets onto hardware descriptor slots and give sets without bindings none, so layouts with more sets than slots whose extra sets are empty work instead of corrupting memory and hanging in vkCreatePipelineLayout, and layouts that still need too many slots fail cleanly"
+  },
+  {
     "file": "linux/0007-dd-game-frame-acquire.patch",
     "targets": [
       "linux"
@@ -265,6 +273,14 @@
       "linux"
     ],
     "summary": "Rescale the 2-bit alpha of A2B10G10R10 textures that A8xx under KGSL samples as thirds instead of exact 0, 1/3, 2/3, 1 steps, so alpha tests and alpha-derived masks match on every API, not only DXVK and VKD3D (Mesa MR 45973)"
+  },
+  {
+    "file": "tu/0006-tu-expose-device-local-only-memory-type.patch",
+    "targets": [
+      "android",
+      "linux"
+    ],
+    "summary": "Expose the DEVICE_LOCAL-only memory type to native Vulkan applications by default and keep it off for API translation layers, so allocators that refuse HOST_VISIBLE types for device-local images find a type instead of failing and leaking on every retry; the one per-application rule that enabled it is removed as redundant"
   },
   {
     "file": "scripts/apply_a830_indexed_draw_split.py",
