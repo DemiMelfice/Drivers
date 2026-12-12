@@ -21,7 +21,7 @@ jobs:
       - name: Patch set applies to Mesa main
         run: |
           set -euo pipefail
-          scripts/fetch_mesa.sh mesa main
+          scripts/fetch_mesa.sh mesa 34f66dd5a0da928427228f93a0c83e8d87718b98
           for target in android linux; do
             git -c advice.detachedHead=false clone -q --shared mesa "mesa-$target"
             python3 scripts/apply_patches.py "$target" "mesa-$target"
@@ -49,7 +49,7 @@ jobs:
           add-to-path: false
           local-cache: true
       - name: Mesa main
-        run: scripts/fetch_mesa.sh mesa main
+        run: scripts/fetch_mesa.sh mesa 34f66dd5a0da928427228f93a0c83e8d87718b98
       - name: Build
         env:
           ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
